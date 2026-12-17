@@ -10,13 +10,13 @@
 
 [[redirects]]
   from = "/"
-  to = "/scholarship-application.html"
+  to = "/event-registration.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/apply"
-  to = "/index.html"
+  to = "/event-registration.html"
   status = 200
 
 [[redirects]]

@@ -1,31 +1,33 @@
-# RDCCPS School Student Form — Netlify + Google Sheets
+# Nexus Event Programme — Netlify + Google Sheets
 
-The student registration form is in `public/index.html` and is available at `/apply`. Netlify Functions validate submissions and write them to the private School Students worksheet in the configured spreadsheet. The form displays its thank-you receipt only after Google Sheets confirms the save.
+The RD Nexus 2027 registration form is in `public/event-registration.html` and is available at `/` and `/apply`. Netlify Functions validate submissions, upload payment proof to a private Google Shared Drive folder, and write the registration plus proof link to the `Nexus Event Registrations` worksheet in the configured spreadsheet. The existing School Students worksheet is left intact.
 
-The Future Professionals Scholarship application form opens directly at the site root (`/`), `/scholarship`, and `/scholarship/apply`. It records the fields and declaration from the trust's application form in a separate private spreadsheet configured via `GOOGLE_SCHOLARSHIP_SHEET_ID` (inside its `Scholarship Applications` worksheet). The worksheet and its headers are created automatically on the first valid application; scholarship entries are not mixed with School Students.
+The separate Future Professionals Scholarship application form is available at `/scholarship` and `/scholarship/apply`. It records the fields and declaration from the trust's application form in a separate private spreadsheet configured via `GOOGLE_SCHOLARSHIP_SHEET_ID` (inside its `Scholarship Applications` worksheet). The worksheet and its headers are created automatically on the first valid application; scholarship entries are not mixed with Nexus Event Registrations.
 
 Default spreadsheets:
-- Student registration: configured in Netlify through `GOOGLE_SHEET_ID`.
+- Event registrations: configured in Netlify through `GOOGLE_EVENT_SHEET_ID` (falls back to `GOOGLE_SHEET_ID`).
 - Scholarship applications: configured in Netlify through `GOOGLE_SCHOLARSHIP_SHEET_ID`.
 
-## Form fields
+## Event registration flow
 
-Student name, school, Tamil Nadu district, class/grade, parent or guardian name, phone, optional email, course/area of interest, optional message, and a Yes/No answer for Civil Service Exam Preparation.
+Participants select up to two events, including at most one individual event. Team event leaders enter their roster. The poster lists a ₹200 fee per participant; payment proofs are saved privately to Google Drive and require organizer verification.
 
-The district dropdown and server validation use the same 38 Tamil Nadu districts.
+The form captures each participant's full name, year/class, department, WhatsApp number, email, college, and district.
 
 ## Google Sheets and Netlify setup
 
-1. In Google Cloud Console, enable the Google Sheets API and create a service account with a JSON key.
-2. Share **both** target spreadsheets (School Students and Scholarship) with the service account's `client_email` as **Editor**. Keep both spreadsheets private.
-3. In the Netlify site's environment variables, set:
-   - `GOOGLE_SHEET_ID` = the ID of the private School Students spreadsheet
+1. In Google Cloud Console, enable the Google Sheets API and Google Drive API, and create a service account with a JSON key.
+2. Share the event registration spreadsheet and Scholarship spreadsheet with the service account's `client_email` as **Editor**. Keep both spreadsheets private.
+3. Create a private folder inside a Google Shared Drive for payment proofs. Add the service account to that Shared Drive with permission to add files. Keep uploaded proofs private. Google service accounts cannot own files in My Drive, so a Shared Drive is required for this upload flow.
+4. In the Netlify site's environment variables, set:
+   - `GOOGLE_EVENT_SHEET_ID` = the ID of the private event-registration spreadsheet (falls back to `GOOGLE_SHEET_ID`); the `Nexus Event Registrations` worksheet is created automatically
+   - `GOOGLE_DRIVE_FOLDER_ID` = *(optional)* the ID of a private Google Shared Drive payment-proof folder; if omitted on Netlify, payment proofs are stored privately in Netlify Blobs (`nexus-payment-proofs`) automatically
    - `GOOGLE_SCHOLARSHIP_SHEET_ID` = the ID of the private Scholarship Applications spreadsheet
    - `GOOGLE_SERVICE_ACCOUNT_JSON` = the full service-account JSON as a single-line JSON value
    - `ALLOWED_ORIGIN` = the production origin of the Netlify site
    - `ADMIN_ACCESS_KEY` = a strong organizer-only key for Admin Responses
    - `ADMIN_SESSION_SECRET` = *(optional)* separate secret for signing admin session tokens
-4. Ensure the variables are available to Netlify Functions, then redeploy the site.
+5. Ensure the variables are available to Netlify Functions, then redeploy the site.
 
 Never place the service-account JSON or admin key in HTML, JavaScript, Git, or chat.
 

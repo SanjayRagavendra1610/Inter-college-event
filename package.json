@@ -1,5 +1,5 @@
 {
-  "name": "rdccps-consultancy-netlify-sheets",
+  "name": "nexus-event-programme",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,6 +7,7 @@
     "deploy:build": "netlify build"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.13",
     "@netlify/database": "^2.0.3",
     "drizzle-orm": "^1.0.0-beta.22",
     "googleapis": "^144.0.0"

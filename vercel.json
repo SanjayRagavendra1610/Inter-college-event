@@ -5,8 +5,8 @@
   "installCommand": null,
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/", "destination": "/scholarship-application.html" },
-    { "source": "/apply", "destination": "/index.html" },
+    { "source": "/", "destination": "/event-registration.html" },
+    { "source": "/apply", "destination": "/event-registration.html" },
     { "source": "/scholarship/apply", "destination": "/scholarship-application.html" },
     { "source": "/scholarship/", "destination": "/scholarship" },
     { "source": "/scholarship", "destination": "/scholarship-application.html" },

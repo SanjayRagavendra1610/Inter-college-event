@@ -1,0 +1,2257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4b0d17">
+  <meta name="description" content="Register for RD Nexus 2027, the RDCCPS State Level Intercollegiate Meet, on 5 January 2027.">
+  <title>RD Nexus 2027 Registration | RDCCPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #4b0d17;
+      --wine-deep: #31070e;
+      --wine-soft: #761b2a;
+      --gold: #f1d982;
+      --gold-hover: #e7c964;
+      --gold-pale: #fbefc6;
+      --paper: #fbf7ee;
+      --surface: #fffdf8;
+      --tint: #f5efe2;
+      --ink: #28191b;
+      --muted: #5c4949;
+      --line: #ded3c2;
+      --input-line: #bfb1a3;
+      --success: #176246;
+      --error: #9b1c2e;
+      --focus: #125cb5;
+      --shadow-card: 0 12px 30px rgba(49, 7, 14, .10);
+      --shadow-poster: 0 14px 32px rgba(49, 7, 14, .18);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      font: 400 14px/1.45 Inter, sans-serif;
+    }
+    body, input, select, button { font-family: Inter, sans-serif; }
+    button, input, select { font-size: inherit; }
+    input, select { caret-color: var(--wine); }
+    button { cursor: pointer; }
+    a { color: inherit; text-underline-offset: .18em; }
+    ::selection { color: var(--wine-deep); background: var(--gold); }
+    :focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    [hidden], .form-step[hidden] { display: none !important; }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      display: inline-block;
+      vertical-align: -2px;
+    }
+    .icon-sm { width: 13px; height: 13px; }
+    .icon-lg { width: 22px; height: 22px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .icon-spin { animation: spin .8s linear infinite; }
+
+    .skip-link {
+      position: absolute;
+      z-index: 30;
+      top: .6rem;
+      left: .6rem;
+      padding: .6rem .9rem;
+      transform: translateY(-200%);
+      border-radius: .5rem;
+      background: #fff;
+      color: var(--wine);
+      font-weight: 700;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      flex: 0 0 auto;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .header-inner {
+      width: 100%;
+      margin: 0 auto;
+      padding: 7px clamp(16px, 5vw, 80px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-link {
+      display: block;
+      width: 176px;
+      flex: 0 0 auto;
+    }
+    .brand-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .college-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #761725;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .college-link:hover { text-decoration: underline; }
+
+    /* Single-screen workspace shell */
+    .page-shell {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: min(1360px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 12px 0;
+      display: grid;
+      grid-template-columns: minmax(220px, min(528px, 40vw, calc((100dvh - 134px) * 0.706875))) minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* Left column: crisp full-height poster + single-line utility bar */
+    .poster-column {
+      min-width: 0;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .poster-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--wine-deep);
+      box-shadow: var(--shadow-poster);
+      cursor: zoom-in;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .poster-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(49, 7, 14, .22);
+    }
+    .poster-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(746px, calc(100dvh - 134px));
+      object-fit: contain;
+    }
+    .poster-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(49, 7, 14, .84);
+      color: var(--gold-pale);
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity .16s ease;
+      pointer-events: none;
+    }
+    .poster-frame:hover .poster-zoom-hint,
+    .poster-frame:focus-visible .poster-zoom-hint { opacity: 1; }
+
+    .poster-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 7px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .poster-bar .icon { color: var(--wine-soft); }
+    .poster-bar a,
+    .poster-info-btn {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--wine);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .poster-bar a:hover,
+    .poster-info-btn:hover { text-decoration: underline; }
+    .bar-dot { opacity: .55; }
+
+    /* Right column: Registration card bounded to single screen */
+    .registration-panel {
+      min-width: 0;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+    }
+    .form-heading {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 24px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .form-heading-copy { min-width: 0; }
+    .form-heading h1 {
+      margin: 0;
+      color: var(--wine);
+      font: 700 21px/1.18 Cinzel, Georgia, serif;
+      letter-spacing: -.01em;
+    }
+    .form-subline {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .mobile-info-trigger {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+      min-height: 30px;
+      padding: 4px 10px;
+      border: 1px solid #d5c182;
+      border-radius: 999px;
+      background: var(--gold-pale);
+      color: var(--wine-deep);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mobile-info-trigger:hover { background: var(--gold); }
+
+    .stepper {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 0;
+      padding: 8px 24px;
+      border-bottom: 1px solid var(--line);
+      background: #fdf9f0;
+      list-style: none;
+    }
+    .stepper li { min-width: 0; }
+    .step-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      color: #625454;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: default;
+    }
+    .stepper li.is-complete .step-btn { cursor: pointer; color: var(--ink); }
+    .stepper li.is-complete .step-btn:hover { color: var(--wine); }
+    .step-number {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid #b9aa9b;
+      border-radius: 50%;
+      color: #514343;
+      background: #fff;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stepper li[aria-current="step"] .step-btn { color: var(--wine); }
+    .stepper li[aria-current="step"] .step-number {
+      border-color: var(--wine);
+      color: #fff;
+      background: var(--wine);
+    }
+    .stepper li.is-complete .step-number {
+      border-color: var(--success);
+      color: #fff;
+      background: var(--success);
+    }
+    .stepper-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .registration-form {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .form-alert {
+      flex: 0 0 auto;
+      margin: 10px 24px 0;
+      padding: 8px 12px;
+      border: 1px solid #c73548;
+      border-radius: 8px;
+      color: #761221;
+      background: #fff2f0;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .form-content {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 12px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbbba6 transparent;
+    }
+    .form-content::-webkit-scrollbar { width: 6px; }
+    .form-content::-webkit-scrollbar-track { background: transparent; }
+    .form-content::-webkit-scrollbar-thumb { background: #cbbba6; border-radius: 999px; }
+    .form-content::-webkit-scrollbar-thumb:hover { background: #a8957e; }
+
+    .form-step h3 {
+      margin: 0 0 3px;
+      color: var(--wine-deep);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .step-description {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    /* Profile fields */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px 14px;
+    }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label, .field-label {
+      display: block;
+      margin-bottom: 4px;
+      color: #332224;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .required-mark { color: var(--error); }
+    .field input:not([type="file"]), .field select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 11px;
+      border: 1px solid var(--input-line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .field input::placeholder { color: #6b5656; opacity: 1; }
+    .field input:not([type="file"]):focus, .field select:focus {
+      border-color: var(--wine);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(241, 217, 130, .65);
+    }
+    .field-hint { margin: 2px 0 0; color: var(--muted); font-size: 11.5px; }
+
+    /* Step 2: Category Tabs & Compact Event Cards */
+    .category-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 9px;
+      border-radius: 10px;
+      background: var(--tint);
+    }
+    .category-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 33px;
+      padding: 5px 8px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+    .category-tab:hover { color: var(--wine); }
+    .category-tab[aria-selected="true"] {
+      background: #fff;
+      color: var(--wine);
+      box-shadow: 0 1px 4px rgba(49, 7, 14, .12);
+    }
+    .tab-badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--wine);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-badge[hidden] { display: none; }
+
+    .selection-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      margin-bottom: 9px;
+      min-height: 24px;
+    }
+    .event-limit {
+      margin: 0;
+      color: var(--wine);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .selected-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .selected-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px 2px 9px;
+      border: 1px solid rgba(75, 13, 23, .25);
+      border-radius: 999px;
+      background: var(--gold-pale);
+      color: var(--wine-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .selected-chip button {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(75, 13, 23, .14);
+      color: var(--wine-deep);
+      font-size: 11px;
+      line-height: 1;
+    }
+    .selected-chip button:hover { background: var(--wine); color: #fff; }
+
+    .category-panel-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .event-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 8px;
+    }
+    .event-choice {
+      display: block;
+      min-width: 0;
+      border: 1px solid #d2c3b3;
+      border-radius: 9px;
+      background: #fff;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    .event-choice:hover { border-color: #9e7e71; }
+    .event-choice:has(input:checked) {
+      border-color: var(--wine);
+      background: #fff8e5;
+    }
+    .event-choice-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      cursor: pointer;
+    }
+    .event-choice input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--wine);
+      flex: 0 0 auto;
+    }
+    .event-choice-title {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .event-choice-meta {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.3;
+    }
+    .event-language {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 11px 9px 36px;
+    }
+    .event-language label {
+      margin: 0;
+      flex: 0 0 auto;
+      color: #332224;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .event-language select {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 30px;
+      padding: 4px 8px;
+      border: 1px solid var(--input-line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .quota-note {
+      margin: 10px 0 0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: #432f18;
+      background: var(--gold-pale);
+      font-size: 11.5px;
+      line-height: 1.38;
+    }
+
+    /* Step 3: Compact Team Roster */
+    .roster-event + .roster-event {
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .roster-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .roster-heading h4 { margin: 0; color: var(--wine); font-size: 14.5px; font-weight: 800; }
+    .roster-heading p { margin: 2px 0 0; color: var(--muted); font-size: 11.5px; }
+    .roster-size {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+    .roster-size label {
+      color: #332224;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .roster-size select {
+      min-height: 33px;
+      padding: 4px 8px;
+      border: 1px solid var(--input-line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+    .roster-size .button {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+    }
+    .member-row {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+    }
+    .member-row.leader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      border-color: #c7a64e;
+      background: #fff8e5;
+    }
+    .leader-badge {
+      color: var(--wine);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .leader-summary {
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .leader-summary span { color: var(--muted); font-weight: 500; }
+    .member-row-title {
+      margin: 0 0 6px;
+      color: var(--wine);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .85fr 1fr;
+      gap: 8px;
+    }
+    .member-grid .field label { font-size: 11px; margin-bottom: 3px; }
+    .member-grid .field input {
+      min-height: 35px;
+      padding: 6px 9px;
+      font-size: 13px;
+    }
+    .empty-roster {
+      padding: 15px;
+      border: 1px dashed #b6a392;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      background: #fff;
+    }
+
+    /* Step 4: Payment & Submission */
+    .payment-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 232px;
+      gap: 11px;
+      align-items: stretch;
+      margin-bottom: 9px;
+    }
+    .payment-summary-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .order-summary {
+      margin: 0;
+      border: 1px solid #c5b178;
+      border-radius: 10px;
+      overflow: hidden;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .order-summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      color: #fff;
+      background: var(--wine);
+    }
+    .order-summary-head h4 { margin: 0; font-size: 12.5px; font-weight: 700; }
+    .order-summary-head span {
+      color: var(--gold-pale);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .order-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 12px;
+      background: #fff9e8;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 3px 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-line strong { color: var(--ink); }
+    .summary-line.total {
+      margin-top: 5px;
+      padding-top: 7px;
+      border-top: 1px solid #d7c587;
+      color: var(--wine-deep);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .summary-line.total strong { color: var(--wine-deep); }
+
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 9px 10px 8px;
+      border: 1px solid #d2bf8a;
+      border-radius: 10px;
+      background: #fff;
+      text-align: center;
+    }
+    .qr-card-head { width: 100%; }
+    .qr-payee {
+      display: block;
+      color: var(--wine-deep);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      line-height: 1.2;
+    }
+    .qr-bank {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .qr-image-btn {
+      position: relative;
+      display: block;
+      width: 132px;
+      height: 132px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      cursor: zoom-in;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .qr-image-btn:hover { border-color: var(--wine); transform: translateY(-1px); }
+    .qr-image-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .qr-details {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .upi-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 3.5px 6px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--paper);
+    }
+    .upi-id-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--wine-deep);
+      font-size: 10.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .upi-copy-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 7px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--wine);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: background-color .15s ease;
+    }
+    .upi-copy-btn:hover { background: var(--wine-deep); }
+    .upi-copy-btn.is-copied { background: var(--success); }
+    .qr-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wine);
+    }
+    .qr-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--wine);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .qr-action-link:hover { text-decoration: underline; }
+
+    .upload-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 8px 12px;
+      border: 1px dashed #967a65;
+      border-radius: 9px;
+      background: #fffaf0;
+      cursor: pointer;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    .upload-box:hover { border-color: var(--wine); background: #fff5db; }
+    .upload-copy strong { display: block; color: var(--ink); font-size: 12.5px; }
+    .upload-copy .field-hint { display: block; margin-top: 1px; }
+    .upload-control {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      min-width: 0;
+    }
+    .upload-box input[type="file"] {
+      max-width: 245px;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .upload-box input[type="file"]::file-selector-button {
+      margin-right: 8px;
+      padding: 4px 10px;
+      border: 1px solid #b4a394;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--wine);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upload-box input[type="file"]::file-selector-button:hover { background: var(--gold-pale); }
+    .upload-name {
+      color: var(--success);
+      font-size: 11.5px;
+      font-weight: 600;
+      max-width: 245px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .upload-name[data-empty="true"] { display: none; }
+
+    .payment-help-note {
+      margin: 0;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+    .payment-help-note strong { color: var(--wine); }
+    .payment-help-note a { color: var(--wine); font-weight: 700; white-space: nowrap; }
+
+    .declaration {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 9px 0 0;
+      color: #3e2a2d;
+      font-size: 12px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .declaration input {
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      accent-color: var(--wine);
+      flex: 0 0 auto;
+    }
+
+    /* Success Panel */
+    .success-panel {
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .success-icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--success);
+    }
+    .success-panel h3 {
+      margin-bottom: 6px;
+      color: var(--wine);
+      font: 700 22px/1.2 Cinzel, Georgia, serif;
+    }
+    .success-panel p {
+      max-width: 48ch;
+      margin: 0 auto 12px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .success-details {
+      margin: 12px auto 0;
+      padding: 11px 14px;
+      border-radius: 9px;
+      color: var(--wine-deep);
+      background: var(--gold-pale);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .success-note {
+      max-width: 52ch;
+      margin: 12px auto 0;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .success-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Pinned Bottom Navigation */
+    .form-nav {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 24px 10px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .nav-step-hint {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .button {
+      min-height: 39px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 17px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color .15s ease, color .15s ease, transform .15s ease;
+    }
+    .button:hover:not(:disabled) { transform: translateY(-1px); }
+    .button:disabled { cursor: wait; opacity: .68; }
+    .button-primary { color: #fff; background: var(--wine); }
+    .button-primary:hover:not(:disabled) { background: var(--wine-deep); }
+    .button-secondary { border-color: #b4a394; color: var(--wine); background: #fff; }
+    .button-secondary:hover:not(:disabled) { background: var(--gold-pale); }
+    .button-gold { color: var(--wine-deep); background: var(--gold); }
+    .button-gold:hover:not(:disabled) { background: var(--gold-hover); }
+
+    .honeypot {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      clip: rect(0 0 0 0) !important;
+      white-space: nowrap !important;
+    }
+
+    /* Native Event Info & Poster Zoom Dialog */
+    .info-dialog {
+      width: min(920px, calc(100% - 24px));
+      max-height: calc(100dvh - 28px);
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(49, 7, 14, .32);
+      overflow: hidden;
+    }
+    .info-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .info-dialog::backdrop {
+      background: rgba(28, 7, 11, .64);
+      backdrop-filter: blur(3px);
+    }
+    .dialog-head {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--wine);
+      color: #fff9ec;
+    }
+    .dialog-head h2 {
+      margin: 0;
+      font: 700 17px/1.2 Cinzel, Georgia, serif;
+    }
+    .dialog-close {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid rgba(241, 217, 130, .5);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--gold-pale);
+    }
+    .dialog-close:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+    .dialog-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: minmax(220px, .92fr) minmax(0, 1.08fr);
+      gap: 18px;
+      align-items: start;
+      scrollbar-width: thin;
+      scrollbar-color: #cbbba6 transparent;
+    }
+    .dialog-poster {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(49, 7, 14, .14);
+    }
+    .dialog-facts {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .dialog-facts li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 9px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .dialog-facts .icon { margin-top: 2px; color: var(--wine-soft); }
+    .dialog-facts strong { display: block; color: var(--wine-deep); font-size: 13px; }
+    .dialog-facts span { display: block; color: var(--muted); font-size: 12px; }
+    .dialog-notes {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      margin-bottom: 12px;
+    }
+    .dialog-notes h3, .dialog-contacts h3 {
+      margin: 0 0 7px;
+      color: var(--wine);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .dialog-notes ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 12.5px; }
+    .dialog-notes li + li { margin-top: 4px; }
+    .dialog-contacts p { margin: 4px 0; color: var(--muted); font-size: 12.5px; }
+    .dialog-contacts a { color: var(--wine); font-weight: 700; }
+
+    .info-dialog.qr-dialog { width: min(410px, calc(100% - 24px)); }
+    .qr-dialog-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .qr-dialog-img {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(49, 7, 14, .14);
+    }
+    .qr-dialog-actions {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .header-inner { padding: 7px 16px; }
+      .brand-link { width: 155px; }
+      .page-shell {
+        width: min(680px, calc(100% - 24px));
+        padding: 10px 0;
+        grid-template-columns: 1fr;
+        align-items: center;
+      }
+      .poster-column { display: none; }
+      .mobile-info-trigger { display: inline-flex; }
+      .dialog-body { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner { padding: 6px 14px; gap: 10px; }
+      .brand-link { width: 142px; }
+      .college-link { font-size: 11.5px; }
+
+      .page-shell {
+        width: calc(100% - 16px);
+        padding: 8px 0;
+        align-items: stretch;
+      }
+      .registration-panel { border-radius: 13px; }
+      .form-heading { padding: 10px 14px 8px; align-items: flex-start; }
+      .form-heading h1 { font-size: 16.5px; }
+      .form-subline { font-size: 11px; margin-top: 3px; }
+
+      .stepper { padding: 7px 12px; gap: 4px; }
+      .step-btn { justify-content: center; gap: 5px; font-size: 11px; }
+      .stepper-label { display: none; }
+      .stepper li .step-btn::after { content: attr(data-short); }
+      .step-number { width: 22px; height: 22px; font-size: 11px; }
+
+      .form-alert { margin: 8px 14px 0; padding: 8px 10px; font-size: 12px; }
+      .form-content { padding: 11px 14px; }
+      .form-step h3 { font-size: 15.5px; }
+      .step-description { margin-bottom: 8px; font-size: 11.5px; }
+
+      .field-grid { gap: 8px 9px; }
+      .field.mobile-full { grid-column: 1 / -1; }
+      .field label, .field-label { font-size: 11.5px; margin-bottom: 3px; }
+      .field input:not([type="file"]), .field select { min-height: 38px; padding: 7px 9px; font-size: 13.5px; }
+
+      .category-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 3px; gap: 3px; margin-bottom: 7px; }
+      .category-tab { min-height: 29px; font-size: 11.5px; padding: 4px 6px; }
+      .selection-strip { margin-bottom: 6px; gap: 4px 8px; min-height: 22px; }
+      .event-limit { font-size: 12px; }
+      .category-panel-meta { margin-bottom: 5px; font-size: 11px; }
+      .event-list { grid-template-columns: 1fr; gap: 5px; }
+      .event-choice-main { padding: 6px 9px; gap: 8px; }
+      .event-choice-title { font-size: 12.5px; line-height: 1.25; }
+      .event-choice-meta { font-size: 11px; margin-top: 1px; }
+      .event-language { padding: 0 9px 7px 33px; }
+      .event-language select { min-height: 28px; padding: 3px 7px; font-size: 12px; }
+      .quota-note { margin-top: 7px; padding: 6px 9px; font-size: 11px; line-height: 1.35; }
+
+      .roster-heading { flex-wrap: wrap; }
+      .member-grid { grid-template-columns: 1fr; gap: 6px; }
+
+      .payment-top { grid-template-columns: 1fr; gap: 7px; margin-bottom: 7px; }
+      .payment-summary-col { gap: 6px; }
+      .payment-help-note { padding: 6px 9px; font-size: 11px; }
+      .qr-card {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 10px;
+        padding: 8px 10px;
+      }
+      .qr-image-btn { width: 102px; height: 102px; flex: 0 0 auto; }
+      .qr-mobile-body {
+        min-width: 0;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .qr-details { align-items: stretch; gap: 5px; }
+      .qr-actions { justify-content: flex-start; gap: 12px; }
+      .upload-box { padding: 8px 10px; gap: 5px; }
+      .upload-control { align-items: flex-start; width: 100%; }
+      .upload-box input[type="file"] { max-width: 100%; }
+      .declaration { margin-top: 7px; font-size: 11.5px; }
+
+      .form-nav { padding: 9px 14px 10px; }
+      .nav-step-hint { font-size: 11.5px; }
+      .button { min-height: 37px; padding: 7px 14px; font-size: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#registration">Skip to registration</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-link" aria-label="RD College of Commerce and Professional Studies home">
+        <img src="/assets/rdccps-full-logo.png" alt="RD College of Commerce and Professional Studies, affiliated to Bharathiar University">
+      </a>
+      <a href="https://rdccps-admission.org/" target="_blank" rel="noopener noreferrer" class="college-link">Visit College Website <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <aside class="poster-column" aria-label="Official RD Nexus 2027 poster and organizer help">
+      <button id="posterZoomButton" class="poster-frame" type="button" aria-label="Expand official RD Nexus 2027 poster and event details">
+        <img src="/assets/nexus-2027-poster.jpeg" alt="RD Nexus 2027 event poster with registration fee, date, venue, event list, and participant information">
+        <span class="poster-zoom-hint" aria-hidden="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          View details
+        </span>
+      </button>
+      <div class="poster-bar">
+        <span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          RDCCPS Campus
+        </span>
+        <span class="bar-dot" aria-hidden="true">·</span>
+        <span>Help: <a href="tel:+919578782215">95787 82215</a> / <a href="tel:+918248773009">824 877 3009</a></span>
+        <span class="bar-dot" aria-hidden="true">·</span>
+        <button id="desktopInfoButton" class="poster-info-btn" type="button" aria-haspopup="dialog" aria-controls="eventInfoDialog">Event info</button>
+      </div>
+    </aside>
+
+    <section id="registration" class="registration-panel" aria-labelledby="registration-title">
+      <div class="form-heading">
+        <div class="form-heading-copy">
+          <h1 id="registration-title">Register for RD Nexus 2027</h1>
+          <p class="form-subline">1 event per form · Max 2 events per student (same mobile &amp; email) · ₹200 / participant</p>
+        </div>
+        <button id="openInfoButton" class="mobile-info-trigger" type="button" aria-haspopup="dialog" aria-controls="eventInfoDialog">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Poster &amp; info
+        </button>
+      </div>
+
+      <ol class="stepper" aria-label="Registration progress">
+        <li data-progress="1" aria-current="step"><button class="step-btn" type="button" data-step-jump="1" data-short="Profile" disabled><span class="step-number">1</span><span class="stepper-label">Profile</span></button></li>
+        <li data-progress="2"><button class="step-btn" type="button" data-step-jump="2" data-short="Event" disabled><span class="step-number">2</span><span class="stepper-label">Event</span></button></li>
+        <li data-progress="3"><button class="step-btn" type="button" data-step-jump="3" data-short="Team" disabled><span class="step-number">3</span><span class="stepper-label">Participants</span></button></li>
+        <li data-progress="4"><button class="step-btn" type="button" data-step-jump="4" data-short="Pay" disabled><span class="step-number">4</span><span class="stepper-label">Payment</span></button></li>
+      </ol>
+
+      <form id="eventRegistrationForm" class="registration-form" novalidate>
+        <div class="honeypot" aria-hidden="true">
+          <label for="companyWebsite">Company website</label>
+          <input id="companyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off">
+        </div>
+        <div id="formAlert" class="form-alert" role="alert" tabindex="-1" hidden></div>
+
+        <div id="formContent" class="form-content">
+          <section class="form-step" data-step="1" aria-labelledby="profile-title">
+            <h3 id="profile-title" tabindex="-1">Participant &amp; college profile</h3>
+            <p class="step-description">Enter the participant’s details exactly as they should appear on the certificate.</p>
+            <div class="field-grid">
+              <div class="field full">
+                <label for="fullName">Participant full name <span class="required-mark">*</span></label>
+                <input id="fullName" name="fullName" maxlength="160" autocomplete="name" required placeholder="Full name for certificate">
+              </div>
+              <div class="field">
+                <label for="yearClass">Year of study &amp; class <span class="required-mark">*</span></label>
+                <input id="yearClass" name="yearClass" maxlength="100" required placeholder="e.g. III B.Com CA">
+              </div>
+              <div class="field">
+                <label for="department">Department <span class="required-mark">*</span></label>
+                <input id="department" name="department" maxlength="100" required placeholder="e.g. Commerce">
+              </div>
+              <div class="field mobile-full">
+                <label for="whatsApp">WhatsApp mobile <span class="required-mark">*</span></label>
+                <input id="whatsApp" name="whatsApp" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" required placeholder="Mobile number with country code">
+              </div>
+              <div class="field mobile-full">
+                <label for="email">Email ID <span class="required-mark">*</span></label>
+                <input id="email" name="email" type="email" maxlength="320" autocomplete="email" required placeholder="name@example.com">
+              </div>
+              <div class="field">
+                <label for="college">College name <span class="required-mark">*</span></label>
+                <input id="college" name="college" maxlength="200" autocomplete="organization" required placeholder="College name">
+              </div>
+              <div class="field">
+                <label for="district">District <span class="required-mark">*</span></label>
+                <input id="district" name="district" maxlength="120" required placeholder="e.g. Erode">
+              </div>
+            </div>
+          </section>
+
+          <section class="form-step" data-step="2" aria-labelledby="events-title" hidden>
+            <h3 id="events-title" tabindex="-1">Choose your event</h3>
+            <p class="step-description">Select 1 event for this form. For a 2nd event, submit this form first and register again using the same mobile &amp; email.</p>
+            <div id="eventCategoryTabs" class="category-tabs" role="tablist" aria-label="Event categories"></div>
+            <div class="selection-strip">
+              <p id="eventLimitMessage" class="event-limit" role="status" aria-live="polite">No event selected · choose 1 event</p>
+              <div id="selectedEventChips" class="selected-chips" aria-label="Selected event"></div>
+            </div>
+            <div id="eventChoices"></div>
+            <p class="quota-note"><strong>1 event per form:</strong> Max 2 events per student (at most 1 individual) — submit again with the same mobile &amp; email for a 2nd event.</p>
+          </section>
+
+          <section class="form-step" data-step="3" aria-labelledby="roster-title" hidden>
+            <h3 id="roster-title" tabindex="-1">Participant details</h3>
+            <p class="step-description">Co-participants’ names, year/class, and departments are printed on certificates.</p>
+            <div id="teamRosters"></div>
+          </section>
+
+          <section class="form-step" data-step="4" aria-labelledby="payment-title" hidden>
+            <h3 id="payment-title" tabindex="-1">Fee, payment proof &amp; submission</h3>
+            <p class="step-description">Scan the official IOB UPI QR to pay ₹200/participant, then upload your payment screenshot.</p>
+            <div class="payment-top">
+              <div class="payment-summary-col">
+                <div class="order-summary" aria-live="polite">
+                  <div class="order-summary-head">
+                    <h4>Order &amp; fee summary</h4>
+                    <span>₹200 / participant</span>
+                  </div>
+                  <div class="order-body">
+                    <div id="selectedEventSummary"></div>
+                    <div class="summary-line"><span>Participants charged</span><strong id="participantCount">1</strong></div>
+                    <div class="summary-line total"><span>Total amount due</span><strong id="amountDue">₹200</strong></div>
+                  </div>
+                </div>
+                <p class="payment-help-note"><strong>2nd event?</strong> If you already paid ₹200 once, upload your existing receipt. Help: <a href="tel:+919578782215">95787 82215</a> / <a href="tel:+918248773009">824 877 3009</a></p>
+              </div>
+
+              <div class="qr-card" aria-label="Official UPI payment QR code">
+                <button id="openQrZoomButton" class="qr-image-btn" type="button" aria-label="Expand official IOB BHIM UPI QR code">
+                  <img src="/assets/rdccps-upi-qr.png" alt="IOB BHIM UPI QR code for PRINCIPAL RD COLLEGE, UPI ID principalrdcollege1468@iob">
+                </button>
+                <div class="qr-mobile-body">
+                  <div class="qr-card-head">
+                    <span class="qr-payee">PRINCIPAL RD COLLEGE</span>
+                    <span class="qr-bank">IOB · Scan &amp; pay with any UPI app</span>
+                  </div>
+                  <div class="qr-details">
+                    <div class="upi-row">
+                      <span class="upi-id-text" title="principalrdcollege1468@iob">principalrdcollege1468@iob</span>
+                      <button class="upi-copy-btn" type="button" data-copy-upi>Copy</button>
+                    </div>
+                    <div class="qr-actions">
+                      <button id="expandQrLink" class="qr-action-link" type="button">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        Full QR
+                      </button>
+                      <a class="qr-action-link" href="/assets/rdccps-upi-qr-card.png" download="RDCCPS-Nexus-2027-UPI-QR.png">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Save QR
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="upload-box" for="paymentProof">
+                <span class="upload-copy">
+                  <strong>Upload payment proof <span class="required-mark">*</span></strong>
+                  <span class="field-hint">JPG, PNG, or PDF · max 3 MB</span>
+                </span>
+                <span class="upload-control">
+                  <input id="paymentProof" name="paymentProof" type="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" required>
+                  <span id="proofFileName" class="upload-name" data-empty="true" aria-live="polite"></span>
+                </span>
+              </label>
+            </div>
+            <label class="declaration" for="declaration">
+              <input id="declaration" name="declaration" type="checkbox" required>
+              <span>I confirm that all details are correct, all participants are bona-fide students, and we will follow the event rules.</span>
+            </label>
+          </section>
+
+          <section id="successPanel" class="success-panel" hidden aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 id="successTitle">Registration submitted</h3>
+            <p>Your registration and payment proof were saved. The organizers will verify the payment and contact you if they need more information.</p>
+            <div id="successDetails" class="success-details"></div>
+            <div id="secondEventNote" class="success-note"></div>
+            <div class="success-actions">
+              <button id="registerSecondEventButton" class="button button-primary" type="button">Register for 2nd event</button>
+              <button id="startNewRegistrationButton" class="button button-secondary" type="button">New student registration</button>
+            </div>
+          </section>
+        </div>
+
+        <div id="formNavigation" class="form-nav">
+          <button id="backButton" class="button button-secondary" type="button" hidden>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back
+          </button>
+          <span id="stepHint" class="nav-step-hint">Step 1 of 4</span>
+          <div class="nav-actions">
+            <button id="nextButton" class="button button-primary" type="button">
+              Continue
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button id="submitButton" class="button button-gold" type="submit" hidden>
+              Submit registration
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="eventInfoDialog" class="info-dialog" aria-labelledby="info-dialog-title">
+    <div class="dialog-head">
+      <h2 id="info-dialog-title">RD Nexus 2027 · Event Details</h2>
+      <button id="closeInfoButton" class="dialog-close" type="button" aria-label="Close event details">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <img class="dialog-poster" src="/assets/nexus-2027-poster.jpeg" alt="Official RD Nexus 2027 poster">
+      <div>
+        <ul class="dialog-facts" aria-label="Event summary">
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span><strong>5 January 2027 · 10:00 AM</strong>Event day and start time</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span><strong>RDCCPS Campus</strong>Vijayamangalam, Perundurai, Erode · 638056</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg>
+            <span><strong>₹200 per participant</strong>1 event per form · max 2 events per student (same mobile &amp; email)</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span><strong>Registration closes 4 January 2027</strong>Online registration closes at 5:00 PM</span>
+          </li>
+        </ul>
+        <section class="dialog-notes" aria-labelledby="dialog-notes-title">
+          <h3 id="dialog-notes-title">Participant information</h3>
+          <ul>
+            <li>Lunch will be provided to all participants.</li>
+            <li>Winners receive certificates and medals; an overall trophy will be awarded.</li>
+            <li>All participants receive participation certificates.</li>
+            <li>Payment proof is subject to organizer verification.</li>
+          </ul>
+        </section>
+        <section class="dialog-contacts" aria-labelledby="dialog-contacts-title">
+          <h3 id="dialog-contacts-title">Organising secretaries</h3>
+          <p><strong>Mr. T. Boobalakrishnan</strong> · <a href="tel:+919578782215">95787 82215</a></p>
+          <p><strong>Ms. R. Gayathri</strong> · <a href="tel:+918248773009">824 877 3009</a></p>
+          <p><strong>Ms. T.S. Divyadarsani</strong></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="qrZoomDialog" class="info-dialog qr-dialog" aria-labelledby="qr-dialog-title">
+    <div class="dialog-head">
+      <h2 id="qr-dialog-title">Official UPI Payment QR</h2>
+      <button id="closeQrButton" class="dialog-close" type="button" aria-label="Close UPI QR dialog">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="qr-dialog-body">
+      <img class="qr-dialog-img" src="/assets/rdccps-upi-qr-card.png" alt="Indian Overseas Bank BHIM UPI QR card for PRINCIPAL RD COLLEGE, UPI ID principalrdcollege1468@iob">
+      <div class="qr-dialog-actions">
+        <button class="button button-primary" type="button" data-copy-upi>Copy UPI ID</button>
+        <a class="button button-secondary" href="/assets/rdccps-upi-qr-card.png" download="RDCCPS-Nexus-2027-UPI-QR.png">Download QR</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const FEE_PER_PARTICIPANT = 200;
+    const REGISTRATION_CLOSES_AT = new Date('2027-01-04T17:00:00+05:30');
+    const SUBMIT_DEFAULT_HTML = 'Submit registration <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+    const SUBMIT_LOADING_HTML = '<svg class="icon icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Submitting…';
+    const eventCategories = [
+      {
+        id: 'on-stage',
+        label: 'On-stage',
+        heading: 'On-stage events · Team events',
+        events: [
+          { id: 'business-parade', title: 'Business Parade', kind: 'team', minMembers: 1, maxMembers: 6, participantRule: 'Maximum of 6 participants', leaderRole: 'Team leader' },
+          { id: 'adzap', title: 'Adzap', kind: 'team', minMembers: 1, maxMembers: 5, participantRule: 'Maximum of 5 participants', leaderRole: 'Team leader' },
+          { id: 'short-film', title: 'Short Film', kind: 'team', minMembers: 1, maxMembers: null, participantRule: 'As per requirements', leaderRole: 'Team leader' },
+          { id: 'mime', title: 'Mime', kind: 'team', minMembers: 1, maxMembers: 8, participantRule: 'Maximum of 8 participants', leaderRole: 'Team leader' },
+        ],
+      },
+      {
+        id: 'strategy',
+        label: 'Strategy',
+        heading: 'Off-stage · Strategy & Business',
+        events: [
+          { id: 'paper-presentation', title: 'Paper Presentation', kind: 'team', minMembers: 1, maxMembers: 2, individualQuota: true, participantRule: 'Individual or Team of 2', leaderRole: 'Presenter' },
+          { id: 'startup-idea', title: 'Start-up Idea Presentation', kind: 'team', minMembers: 1, maxMembers: 2, individualQuota: true, participantRule: 'Maximum of 2 participants', leaderRole: 'Presenter' },
+          { id: 'business-case-studies', title: 'Business Case Studies', kind: 'team', minMembers: 1, maxMembers: 2, individualQuota: true, participantRule: 'Maximum of 2 participants' },
+          { id: 'ceo-challenge', title: 'The CEO Challenge', kind: 'individual', participantRule: 'Individual' },
+          { id: 'business-quiz', title: 'Business Quiz', kind: 'team', minMembers: 2, maxMembers: 2, participantRule: 'Team of 2', leaderRole: 'Team leader' },
+        ],
+      },
+      {
+        id: 'literature',
+        label: 'Lit & Design',
+        heading: 'Off-stage · Literature & Design',
+        events: [
+          { id: 'speech', title: 'Speech', kind: 'individual', participantRule: 'Individual · Tamil / English', languages: ['Tamil', 'English'] },
+          { id: 'essay-writing', title: 'Essay Writing', kind: 'individual', participantRule: 'Individual · Tamil / English', languages: ['Tamil', 'English'] },
+          { id: 'logo-designing', title: 'Logo Designing', kind: 'individual', participantRule: 'Individual' },
+          { id: 'poster-designing', title: 'Poster Designing', kind: 'individual', participantRule: 'Individual' },
+          { id: 'pencil-sketching', title: 'Pencil Sketching', kind: 'individual', participantRule: 'Individual' },
+        ],
+      },
+      {
+        id: 'creative',
+        label: 'Creative Arts',
+        heading: 'Off-stage · Creative Arts',
+        events: [
+          { id: 'face-painting', title: 'Face Painting', kind: 'team', minMembers: 2, maxMembers: 2, individualQuota: true, participantRule: 'Individual · 1 artist + 1 model', leaderRole: 'Artist', memberRole: 'Model' },
+          { id: 'mehendi', title: 'Mehendi', kind: 'team', minMembers: 2, maxMembers: 2, individualQuota: true, participantRule: 'Individual · 1 artist + 1 model', leaderRole: 'Artist', memberRole: 'Model' },
+          { id: 'art-from-waste', title: 'Art from Waste', kind: 'team', minMembers: 1, maxMembers: 3, individualQuota: true, participantRule: 'Maximum of 3 participants' },
+          { id: 'cooking-without-fire', title: 'Cooking Without Fire', kind: 'team', minMembers: 1, maxMembers: 3, individualQuota: true, participantRule: 'Maximum of 3 participants' },
+        ],
+      },
+    ];
+    const eventsById = new Map(eventCategories.flatMap((category) => category.events.map((event) => [event.id, { ...event, categoryId: category.id }])));
+    const form = document.getElementById('eventRegistrationForm');
+    const formContent = document.getElementById('formContent');
+    const formAlert = document.getElementById('formAlert');
+    const eventCategoryTabs = document.getElementById('eventCategoryTabs');
+    const eventChoices = document.getElementById('eventChoices');
+    const selectedEventChips = document.getElementById('selectedEventChips');
+    const teamRosters = document.getElementById('teamRosters');
+    const stepperItems = [...document.querySelectorAll('[data-progress]')];
+    const stepSections = [...document.querySelectorAll('.form-step')];
+    const stepHint = document.getElementById('stepHint');
+    const infoDialog = document.getElementById('eventInfoDialog');
+    const qrDialog = document.getElementById('qrZoomDialog');
+    const UPI_ID = 'principalrdcollege1468@iob';
+    const rosterState = new Map();
+    let activeCategoryId = eventCategories[0].id;
+    let currentStep = 1;
+    function newRegistrationId() {
+      return `nexus_${crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`}`;
+    }
+    let registrationId = newRegistrationId();
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    }
+
+    function openInfoDialog() {
+      if (typeof infoDialog.showModal === 'function') infoDialog.showModal();
+      else infoDialog.setAttribute('open', '');
+    }
+    function closeInfoDialog() {
+      if (typeof infoDialog.close === 'function') infoDialog.close();
+      else infoDialog.removeAttribute('open');
+    }
+    document.getElementById('openInfoButton').addEventListener('click', openInfoDialog);
+    document.getElementById('desktopInfoButton').addEventListener('click', openInfoDialog);
+    document.getElementById('posterZoomButton').addEventListener('click', openInfoDialog);
+    document.getElementById('closeInfoButton').addEventListener('click', closeInfoDialog);
+    infoDialog.addEventListener('click', (event) => {
+      if (event.target === infoDialog) closeInfoDialog();
+    });
+
+    function openQrDialog() {
+      if (typeof qrDialog.showModal === 'function') qrDialog.showModal();
+      else qrDialog.setAttribute('open', '');
+    }
+    function closeQrDialog() {
+      if (typeof qrDialog.close === 'function') qrDialog.close();
+      else qrDialog.removeAttribute('open');
+    }
+    document.getElementById('openQrZoomButton').addEventListener('click', openQrDialog);
+    document.getElementById('expandQrLink').addEventListener('click', openQrDialog);
+    document.getElementById('closeQrButton').addEventListener('click', closeQrDialog);
+    qrDialog.addEventListener('click', (event) => {
+      if (event.target === qrDialog) closeQrDialog();
+    });
+
+    async function copyUpiId(button) {
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(UPI_ID);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        const temp = document.createElement('textarea');
+        temp.value = UPI_ID;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try { copied = document.execCommand('copy'); } catch {}
+        temp.remove();
+      }
+      if (!copied) return;
+      const original = button.textContent;
+      button.textContent = 'Copied!';
+      button.classList.add('is-copied');
+      setTimeout(() => {
+        button.textContent = original;
+        button.classList.remove('is-copied');
+      }, 1800);
+    }
+    document.querySelectorAll('[data-copy-upi]').forEach((button) => {
+      button.addEventListener('click', () => copyUpiId(button));
+    });
+
+    function selectCategoryTab(categoryId, focusTab = false) {
+      activeCategoryId = categoryId;
+      eventCategoryTabs.querySelectorAll('.category-tab').forEach((tab) => {
+        const isActive = tab.dataset.categoryTab === categoryId;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        if (isActive && focusTab) tab.focus({ preventScroll: true });
+      });
+      eventChoices.querySelectorAll('[data-category-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.categoryPanel !== categoryId;
+      });
+    }
+
+    function renderEventChoices() {
+      eventCategoryTabs.innerHTML = eventCategories.map((category, index) => `
+        <button
+          id="tab-${category.id}"
+          class="category-tab"
+          type="button"
+          role="tab"
+          aria-selected="${index === 0 ? 'true' : 'false'}"
+          aria-controls="panel-${category.id}"
+          tabindex="${index === 0 ? '0' : '-1'}"
+          data-category-tab="${category.id}"
+        >
+          <span>${escapeHtml(category.label)}</span>
+          <span class="tab-badge" data-tab-badge="${category.id}" hidden>0</span>
+        </button>
+      `).join('');
+
+      eventChoices.innerHTML = eventCategories.map((category, index) => `
+        <section
+          id="panel-${category.id}"
+          role="tabpanel"
+          aria-labelledby="tab-${category.id}"
+          data-category-panel="${category.id}"
+          ${index === 0 ? '' : 'hidden'}
+        >
+          <div class="category-panel-meta">
+            <span>${escapeHtml(category.heading)}</span>
+            <span>${category.events.length} events</span>
+          </div>
+          <div class="event-list">
+            ${category.events.map((event) => `
+              <div class="event-choice">
+                <label class="event-choice-main" for="event-${event.id}">
+                  <input id="event-${event.id}" class="event-radio" type="radio" name="selectedEvent" value="${event.id}" aria-describedby="event-meta-${event.id}">
+                  <span><span class="event-choice-title">${escapeHtml(event.title)}</span><span id="event-meta-${event.id}" class="event-choice-meta">${escapeHtml(event.participantRule || 'Individual')}</span></span>
+                </label>
+                ${event.languages ? `<div id="language-box-${event.id}" class="event-language" hidden><label for="language-${event.id}">Language <span class="required-mark">*</span></label><select id="language-${event.id}" class="language-choice" name="language-${event.id}" disabled><option value="">Select Tamil or English</option>${event.languages.map((language) => `<option value="${language}">${language}</option>`).join('')}</select></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+
+      eventCategoryTabs.querySelectorAll('.category-tab').forEach((tab) => {
+        tab.addEventListener('click', () => selectCategoryTab(tab.dataset.categoryTab));
+        tab.addEventListener('keydown', (event) => {
+          const tabs = [...eventCategoryTabs.querySelectorAll('.category-tab')];
+          const currentIndex = tabs.indexOf(tab);
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            selectCategoryTab(tabs[(currentIndex + 1) % tabs.length].dataset.categoryTab, true);
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            selectCategoryTab(tabs[(currentIndex - 1 + tabs.length) % tabs.length].dataset.categoryTab, true);
+          }
+        });
+      });
+
+      eventChoices.querySelectorAll('.event-radio').forEach((radio) => radio.addEventListener('change', handleEventChange));
+      eventChoices.querySelectorAll('.language-choice').forEach((select) => select.addEventListener('change', updateOrderSummary));
+      updateCategoryIndicators();
+    }
+
+    function selectedIds() {
+      const checked = document.querySelector('.event-radio:checked');
+      return checked ? [checked.value] : [];
+    }
+
+    function selectedEvents() {
+      return selectedIds().map((id) => ({
+        id,
+        title: eventsById.get(id).title,
+        language: document.getElementById(`language-${id}`)?.value || '',
+      }));
+    }
+
+    function updateCategoryIndicators() {
+      const checked = selectedIds();
+      const counts = new Map();
+      for (const id of checked) {
+        const catId = eventsById.get(id)?.categoryId;
+        if (catId) counts.set(catId, (counts.get(catId) || 0) + 1);
+      }
+      eventCategoryTabs.querySelectorAll('[data-tab-badge]').forEach((badge) => {
+        const count = counts.get(badge.dataset.tabBadge) || 0;
+        badge.textContent = String(count);
+        badge.hidden = count === 0;
+      });
+      selectedEventChips.innerHTML = checked.map((id) => {
+        const title = eventsById.get(id)?.title || id;
+        return `<span class="selected-chip"><span>${escapeHtml(title)}</span><button type="button" data-remove-event="${id}" aria-label="Remove ${escapeHtml(title)}">&times;</button></span>`;
+      }).join('');
+      selectedEventChips.querySelectorAll('[data-remove-event]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const radio = document.getElementById(`event-${button.dataset.removeEvent}`);
+          if (!radio) return;
+          radio.checked = false;
+          handleEventChange();
+        });
+      });
+    }
+
+    function collectRosterFromDom(eventId) {
+      const card = teamRosters.querySelector(`[data-roster-event="${eventId}"]`);
+      if (!card) return;
+      const members = [...card.querySelectorAll('.member-fields')].map((row) => ({
+        fullName: row.querySelector('[data-member-name]').value.trim(),
+        yearClass: row.querySelector('[data-member-year]').value.trim(),
+        department: row.querySelector('[data-member-department]').value.trim(),
+      }));
+      const sizeControl = card.querySelector('.team-size');
+      const size = sizeControl ? Number(sizeControl.value) : members.length + 1;
+      rosterState.set(eventId, { size, members });
+    }
+
+    function syncAllRosters() {
+      for (const id of selectedIds().filter((eventId) => eventsById.get(eventId).kind === 'team')) collectRosterFromDom(id);
+    }
+
+    function refreshLeaderSummary() {
+      const name = document.getElementById('fullName').value.trim() || 'Participant / contact';
+      const year = document.getElementById('yearClass').value.trim() || 'Year / class';
+      const department = document.getElementById('department').value.trim() || 'Department';
+      teamRosters.querySelectorAll('[data-leader-summary]').forEach((node) => {
+        node.innerHTML = `${escapeHtml(name)} <span>· ${escapeHtml(year)} · ${escapeHtml(department)}</span>`;
+      });
+    }
+
+    function renderTeamRosters() {
+      syncAllRosters();
+      const chosenIds = selectedIds();
+      const teamIds = chosenIds.filter((id) => eventsById.get(id).kind === 'team');
+      if (!teamIds.length) {
+        const chosen = chosenIds[0] ? eventsById.get(chosenIds[0]) : null;
+        teamRosters.innerHTML = chosen
+          ? `<div class="empty-roster">You selected an individual event (<strong>${escapeHtml(chosen.title)}</strong>). No co-participant details are needed — continue to review the fee.</div>`
+          : '<div class="empty-roster">Select an event first to enter participant details.</div>';
+        updateOrderSummary();
+        return;
+      }
+      const leaderName = document.getElementById('fullName').value.trim() || 'Participant / contact';
+      const leaderYear = document.getElementById('yearClass').value.trim() || 'Year / class';
+      const leaderDepartment = document.getElementById('department').value.trim() || 'Department';
+
+      teamRosters.innerHTML = teamIds.map((id) => {
+        const event = eventsById.get(id);
+        const state = rosterState.get(id) || { size: event.minMembers, members: [] };
+        const selectedSize = Math.max(event.minMembers, Math.min(event.maxMembers ?? Number.POSITIVE_INFINITY, state.size));
+        const extraCount = selectedSize - 1;
+        const sizeHint = event.maxMembers === null
+          ? 'Add all participants required for your short film entry.'
+          : `${event.minMembers === event.maxMembers ? `${event.maxMembers} participants` : `${event.minMembers}–${event.maxMembers} participants`} including registration contact.`;
+        const sizeControl = event.maxMembers === null
+          ? `<div class="roster-size"><button class="button button-secondary" type="button" data-add-member>+ Add</button>${selectedSize > event.minMembers ? '<button class="button button-secondary" type="button" data-remove-member>Remove</button>' : ''}</div>`
+          : `<div class="roster-size"><label for="size-${id}">Team size</label><select id="size-${id}" class="team-size">${Array.from({ length: event.maxMembers - event.minMembers + 1 }, (_, index) => index + event.minMembers).map((size) => `<option value="${size}" ${size === selectedSize ? 'selected' : ''}>${size} participant${size === 1 ? '' : 's'}</option>`).join('')}</select></div>`;
+        return `
+          <section class="roster-event" data-roster-event="${id}" aria-labelledby="roster-${id}">
+            <div class="roster-heading">
+              <div><h4 id="roster-${id}">${escapeHtml(event.title)}</h4><p>${escapeHtml(sizeHint)}</p></div>
+              ${sizeControl}
+            </div>
+            <div class="member-row leader">
+              <span class="leader-badge">Participant 1 · ${escapeHtml(event.leaderRole || 'Registration contact')}</span>
+              <span class="leader-summary" data-leader-summary>${escapeHtml(leaderName)} <span>· ${escapeHtml(leaderYear)} · ${escapeHtml(leaderDepartment)}</span></span>
+            </div>
+            ${Array.from({ length: extraCount }, (_, index) => {
+              const member = state.members[index] || {};
+              const number = index + 2;
+              const role = number === 2 && event.memberRole ? event.memberRole : (event.kind === 'team' ? 'Team member' : `Participant ${number}`);
+              return `
+                <div class="member-row member-fields">
+                  <p class="member-row-title">Participant ${number} · ${escapeHtml(role)}</p>
+                  <div class="member-grid">
+                    <div class="field"><label for="${id}-member-${number}-name">Full name <span class="required-mark">*</span></label><input id="${id}-member-${number}-name" data-member-name maxlength="160" required value="${escapeHtml(member.fullName || '')}" placeholder="Certificate name"></div>
+                    <div class="field"><label for="${id}-member-${number}-year">Year / class <span class="required-mark">*</span></label><input id="${id}-member-${number}-year" data-member-year maxlength="100" required value="${escapeHtml(member.yearClass || '')}" placeholder="e.g. III B.Com"></div>
+                    <div class="field"><label for="${id}-member-${number}-department">Department <span class="required-mark">*</span></label><input id="${id}-member-${number}-department" data-member-department maxlength="100" required value="${escapeHtml(member.department || '')}" placeholder="Department"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+        `;
+      }).join('');
+
+      teamRosters.querySelectorAll('.team-size').forEach((select) => select.addEventListener('change', (event) => {
+        const section = event.target.closest('[data-roster-event]');
+        collectRosterFromDom(section.dataset.rosterEvent);
+        renderTeamRosters();
+      }));
+      teamRosters.querySelectorAll('[data-add-member]').forEach((button) => button.addEventListener('click', () => {
+        const section = button.closest('[data-roster-event]');
+        const eventId = section.dataset.rosterEvent;
+        collectRosterFromDom(eventId);
+        const state = rosterState.get(eventId);
+        state.size += 1;
+        state.members.push({});
+        renderTeamRosters();
+        teamRosters.querySelector(`[data-roster-event="${eventId}"] .member-fields:last-child [data-member-name]`)?.focus({ preventScroll: true });
+      }));
+      teamRosters.querySelectorAll('[data-remove-member]').forEach((button) => button.addEventListener('click', () => {
+        const section = button.closest('[data-roster-event]');
+        const eventId = section.dataset.rosterEvent;
+        collectRosterFromDom(eventId);
+        const state = rosterState.get(eventId);
+        state.size -= 1;
+        state.members.pop();
+        renderTeamRosters();
+      }));
+      teamRosters.querySelectorAll('.member-fields input').forEach((input) => input.addEventListener('input', () => {
+        const section = input.closest('[data-roster-event]');
+        collectRosterFromDom(section.dataset.rosterEvent);
+        updateOrderSummary();
+      }));
+      refreshLeaderSummary();
+      updateOrderSummary();
+    }
+
+    function handleEventChange() {
+      syncAllRosters();
+      const checked = selectedIds();
+      const activeId = checked[0] || '';
+      const activeEvent = activeId ? eventsById.get(activeId) : null;
+      const limitMessage = document.getElementById('eventLimitMessage');
+      if (activeEvent) {
+        const isIndividual = activeEvent.individualQuota ?? activeEvent.kind === 'individual';
+        limitMessage.textContent = `1 event selected${isIndividual ? ' · individual' : ' · team'}`;
+      } else {
+        limitMessage.textContent = 'No event selected · choose 1 event';
+      }
+      limitMessage.setAttribute('role', 'status');
+      for (const [id, item] of eventsById.entries()) {
+        if (!item.languages) continue;
+        const isSelected = id === activeId;
+        const languageBox = document.getElementById(`language-box-${id}`);
+        const languageSelect = document.getElementById(`language-${id}`);
+        if (languageBox && languageSelect) {
+          languageBox.hidden = !isSelected;
+          languageSelect.disabled = !isSelected;
+          languageSelect.required = isSelected;
+          if (!isSelected) languageSelect.value = '';
+        }
+      }
+      updateCategoryIndicators();
+      renderTeamRosters();
+      formAlert.hidden = true;
+    }
+
+    function participantKey(person) {
+      return [person.fullName, person.yearClass, person.department]
+        .map((part) => String(part || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en-IN'))
+        .join('|');
+    }
+
+    function attendeesForFee() {
+      const profile = {
+        fullName: document.getElementById('fullName').value,
+        yearClass: document.getElementById('yearClass').value,
+        department: document.getElementById('department').value,
+      };
+      const people = new Map();
+      if (profile.fullName.trim()) people.set(participantKey(profile), profile);
+      for (const id of selectedIds().filter((eventId) => eventsById.get(eventId).kind === 'team')) {
+        const state = rosterState.get(id);
+        for (const member of state?.members || []) {
+          if (member.fullName && member.yearClass && member.department) people.set(participantKey(member), member);
+        }
+      }
+      return [...people.values()];
+    }
+
+    function updateOrderSummary() {
+      const summary = document.getElementById('selectedEventSummary');
+      const chosen = selectedEvents();
+      summary.innerHTML = chosen.length
+        ? chosen.map((event) => {
+          const teamState = rosterState.get(event.id);
+          const kindText = eventsById.get(event.id).kind === 'team'
+            ? `${1 + (teamState?.members || []).length} participant${1 + (teamState?.members || []).length === 1 ? '' : 's'}`
+            : `Individual${event.language ? ` · ${event.language}` : ''}`;
+          return `<div class="summary-line"><span>${escapeHtml(event.title)}</span><strong>${escapeHtml(kindText)}</strong></div>`;
+        }).join('')
+        : '<div class="summary-line"><span>Select an event to see your fee</span><strong>—</strong></div>';
+      const count = attendeesForFee().length;
+      document.getElementById('participantCount').textContent = String(count);
+      document.getElementById('amountDue').textContent = `₹${(count * FEE_PER_PARTICIPANT).toLocaleString('en-IN')}`;
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      stepSections.forEach((section) => { section.hidden = Number(section.dataset.step) !== step; });
+      stepperItems.forEach((item) => {
+        const itemStep = Number(item.dataset.progress);
+        const button = item.querySelector('.step-btn');
+        if (itemStep === step) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+        item.classList.toggle('is-complete', itemStep < step);
+        if (button) button.disabled = itemStep >= step;
+      });
+      document.getElementById('backButton').hidden = step === 1;
+      document.getElementById('nextButton').hidden = step === 4;
+      document.getElementById('submitButton').hidden = step !== 4;
+      stepHint.textContent = `Step ${step} of 4`;
+      formAlert.hidden = true;
+      if (step === 3) renderTeamRosters();
+      if (step === 4) updateOrderSummary();
+      formContent.scrollTop = 0;
+      document.getElementById(`${step === 1 ? 'profile' : step === 2 ? 'events' : step === 3 ? 'roster' : 'payment'}-title`).focus({ preventScroll: true });
+    }
+
+    function showFormError(message) {
+      formAlert.textContent = message;
+      formAlert.hidden = false;
+      formAlert.focus({ preventScroll: true });
+    }
+
+    function validateVisibleStep() {
+      const section = document.querySelector(`.form-step[data-step="${currentStep}"]`);
+      const invalid = [...section.querySelectorAll('input, select')].find((control) => !control.disabled && !control.checkValidity());
+      if (invalid) {
+        const hiddenPanel = invalid.closest('[data-category-panel]');
+        if (hiddenPanel && hiddenPanel.hidden) selectCategoryTab(hiddenPanel.dataset.categoryPanel);
+        invalid.focus({ preventScroll: true });
+        invalid.reportValidity();
+        return false;
+      }
+      if (currentStep === 2) {
+        const ids = selectedIds();
+        if (ids.length !== 1) {
+          showFormError('Select 1 event to continue. For a 2nd event, complete this registration first and submit again.');
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Could not read the payment proof file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function fileHasAcceptedType(file) {
+      return ['image/jpeg', 'image/png', 'application/pdf'].includes(file.type);
+    }
+
+    function collectTeamRosters() {
+      syncAllRosters();
+      const rosters = {};
+      for (const id of selectedIds().filter((eventId) => eventsById.get(eventId).kind === 'team')) {
+        rosters[id] = (rosterState.get(id)?.members || []).map((member) => ({
+          fullName: member.fullName,
+          yearClass: member.yearClass,
+          department: member.department,
+        }));
+      }
+      return rosters;
+    }
+
+    renderEventChoices();
+    document.querySelectorAll('[data-step-jump]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = Number(button.dataset.stepJump);
+        if (target < currentStep) showStep(target);
+      });
+    });
+    document.querySelectorAll('#fullName, #yearClass, #department').forEach((input) => input.addEventListener('input', () => {
+      refreshLeaderSummary();
+      updateOrderSummary();
+    }));
+    document.getElementById('nextButton').addEventListener('click', () => {
+      if (!validateVisibleStep()) return;
+      syncAllRosters();
+      showStep(Math.min(4, currentStep + 1));
+    });
+    document.getElementById('backButton').addEventListener('click', () => showStep(Math.max(1, currentStep - 1)));
+    document.getElementById('paymentProof').addEventListener('change', (event) => {
+      const file = event.target.files?.[0];
+      const label = document.getElementById('proofFileName');
+      if (!file) {
+        label.textContent = '';
+        label.dataset.empty = 'true';
+        return;
+      }
+      if (!fileHasAcceptedType(file)) {
+        event.target.value = '';
+        label.textContent = 'Choose a JPG, PNG, or PDF file.';
+        label.dataset.empty = 'false';
+        showFormError('Payment proof must be a JPG, PNG, or PDF file.');
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        event.target.value = '';
+        label.textContent = 'That file is larger than 3 MB.';
+        label.dataset.empty = 'false';
+        showFormError('Payment proof must be smaller than 3 MB. Choose a smaller file.');
+        return;
+      }
+      label.textContent = `Ready · ${(file.size / 1024).toFixed(0)} KB`;
+      label.dataset.empty = 'false';
+      formAlert.hidden = true;
+    });
+
+    function resetFormForNextRegistration(keepProfile) {
+      const savedProfile = keepProfile ? {
+        fullName: document.getElementById('fullName').value,
+        yearClass: document.getElementById('yearClass').value,
+        department: document.getElementById('department').value,
+        whatsApp: document.getElementById('whatsApp').value,
+        email: document.getElementById('email').value,
+        college: document.getElementById('college').value,
+        district: document.getElementById('district').value,
+      } : null;
+
+      form.reset();
+      rosterState.clear();
+      registrationId = newRegistrationId();
+
+      if (savedProfile) {
+        for (const [id, value] of Object.entries(savedProfile)) {
+          document.getElementById(id).value = value;
+        }
+      }
+
+      const proofLabel = document.getElementById('proofFileName');
+      proofLabel.textContent = '';
+      proofLabel.dataset.empty = 'true';
+
+      selectCategoryTab(eventCategories[0].id);
+      handleEventChange();
+
+      document.getElementById('successPanel').hidden = true;
+      document.querySelector('.stepper').hidden = false;
+      document.getElementById('formNavigation').hidden = false;
+      showStep(keepProfile ? 2 : 1);
+    }
+
+    document.getElementById('registerSecondEventButton').addEventListener('click', () => resetFormForNextRegistration(true));
+    document.getElementById('startNewRegistrationButton').addEventListener('click', () => resetFormForNextRegistration(false));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (currentStep < 4) {
+        if (validateVisibleStep()) {
+          syncAllRosters();
+          showStep(currentStep + 1);
+        }
+        return;
+      }
+      if (!validateVisibleStep()) return;
+      if (Date.now() >= REGISTRATION_CLOSES_AT.getTime()) {
+        showFormError('Online registration closed at 5:00 PM on 4 January 2027. Contact an organising secretary for help.');
+        return;
+      }
+      const proofFile = document.getElementById('paymentProof').files?.[0];
+      if (!proofFile) { showFormError('Upload your payment proof to submit this registration.'); return; }
+      if (!fileHasAcceptedType(proofFile) || proofFile.size > 3 * 1024 * 1024) {
+        showFormError('Choose a JPG, PNG, or PDF payment proof smaller than 3 MB.');
+        return;
+      }
+
+      const submitButton = document.getElementById('submitButton');
+      const nextButton = document.getElementById('nextButton');
+      submitButton.disabled = true;
+      nextButton.disabled = true;
+      submitButton.innerHTML = SUBMIT_LOADING_HTML;
+      formAlert.hidden = true;
+      try {
+        const profile = {
+          fullName: document.getElementById('fullName').value.trim(),
+          yearClass: document.getElementById('yearClass').value.trim(),
+          department: document.getElementById('department').value.trim(),
+          whatsApp: document.getElementById('whatsApp').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          college: document.getElementById('college').value.trim(),
+          district: document.getElementById('district').value.trim(),
+        };
+        const paymentProof = {
+          fileName: proofFile.name,
+          mimeType: proofFile.type,
+          dataUrl: await fileToDataUrl(proofFile),
+        };
+        const payload = {
+          id: registrationId,
+          companyWebsite: document.getElementById('companyWebsite').value,
+          profile,
+          selectedEvents: selectedEvents().map(({ id, language }) => ({ id, ...(language ? { language } : {}) })),
+          teamRosters: collectTeamRosters(),
+          paymentProof,
+          declaration: document.getElementById('declaration').checked,
+        };
+        const response = await fetch('/.netlify/functions/submit-event-registration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        let result = {};
+        try { result = await response.json(); } catch {}
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || 'Registration could not be submitted. Please try again.');
+        }
+        document.querySelectorAll('.form-step, .stepper, #formNavigation, #formAlert').forEach((node) => { node.hidden = true; });
+        const success = document.getElementById('successPanel');
+        success.hidden = false;
+        const paidParticipants = result.participantsCharged || attendeesForFee().length;
+        const total = result.amountDue || paidParticipants * FEE_PER_PARTICIPANT;
+        const registeredCount = Number(result.eventsRegisteredCount) || 1;
+        const eventTitle = selectedEvents()[0]?.title || 'Selected event';
+        document.getElementById('successTitle').textContent = `Registration submitted (${registeredCount} of 2 events)`;
+        document.getElementById('successDetails').textContent = `Registration ID ${result.registrationId || registrationId} · ${eventTitle} · ${paidParticipants} participant${paidParticipants === 1 ? '' : 's'} · ₹${Number(total).toLocaleString('en-IN')} pending verification`;
+        const secondNote = document.getElementById('secondEventNote');
+        const secondBtn = document.getElementById('registerSecondEventButton');
+        if (registeredCount < 2) {
+          secondNote.textContent = 'Want to register for a 2nd event? Submit a separate registration using your same mobile number & email ID (maximum 2 events per student).';
+          secondBtn.hidden = false;
+        } else {
+          secondNote.textContent = 'You have registered for 2 of 2 events using this mobile number and email ID (maximum reached).';
+          secondBtn.hidden = true;
+        }
+        formContent.scrollTop = 0;
+      } catch (error) {
+        showFormError(error.message || 'Registration could not be submitted. Please try again.');
+      } finally {
+        submitButton.disabled = false;
+        nextButton.disabled = false;
+        submitButton.innerHTML = SUBMIT_DEFAULT_HTML;
+      }
+    });
+
+    if (Date.now() >= REGISTRATION_CLOSES_AT.getTime()) {
+      document.getElementById('formAlert').textContent = 'Online registration closed at 5:00 PM on 4 January 2027. Contact an organising secretary for help.';
+      document.getElementById('formAlert').hidden = false;
+      document.getElementById('nextButton').disabled = true;
+    }
+  </script>
+</body>
+</html>
