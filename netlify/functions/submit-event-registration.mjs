@@ -1,7 +1,8 @@
 import { Readable } from "node:stream";
 import { google } from "googleapis";
 import { connectLambda, getStore } from "@netlify/blobs";
-import { ensureEventRegistrationSheet, EVENT_REGISTRATION_HEADERS } from "./_shared/event-registration-schema.mjs";
+import { ensureEventRegistrationSheet, appendRegistration } from "./_shared/event-registration-schema.mjs";
+import { BLOB_PREFIX, PROOF_STORE } from "./_shared/event-proof.mjs";
 import {
   checkRateLimit,
   getRequestOrigin,
@@ -141,7 +142,7 @@ function parseStoredJson(value, fallback) {
 async function getExistingParticipationCounts(sheets, spreadsheetId, sheetTitle) {
   const result = await sheets.spreadsheets.values.get({
     spreadsheetId,
-    range: `'${sheetTitle}'!C2:K`,
+    range: `'${sheetTitle}'!C2:Q`,
   });
   const byAttendee = new Map();
   const byPhone = new Map();
@@ -155,8 +156,9 @@ async function getExistingParticipationCounts(sheets, spreadsheetId, sheetTitle)
     };
     const phoneKey = normalizePhone(row[3]);
     const emailKey = normalizeEmail(row[4]);
-    const events = parseStoredJson(row[7], []);
-    const rosters = parseStoredJson(row[8], {});
+    // P/Q hold the original JSON. Also handle an older in-flight append using J/K.
+    const events = parseStoredJson(row[13] || row[7], []);
+    const rosters = parseStoredJson(row[14] || row[8], {});
     if (!Array.isArray(events)) continue;
     for (const event of events) {
       if (!EVENT_LABELS.has(event?.id)) continue;
@@ -458,8 +460,8 @@ export async function handler(event) {
     if (!proofUrl) {
       try {
         connectLambda(event);
-        const store = getStore("nexus-payment-proofs");
-        await store.set(proofFileName, proofResult.bytes, {
+        const store = getStore(PROOF_STORE);
+        await store.set(proofFileName, new Blob([proofResult.bytes], { type: proofResult.mimeType }), {
           metadata: {
             registrationId: recordId,
             mimeType: proofResult.mimeType,
@@ -467,11 +469,13 @@ export async function handler(event) {
           },
         });
         uploadedBlobKey = proofFileName;
-        proofUrl = `Netlify Blobs: nexus-payment-proofs/${proofFileName}`;
-      } catch (blobError) {
-        console.error("netlify blobs proof upload unavailable", { message: blobError?.message || "unknown" });
-        const sizeKb = Math.max(1, Math.round(proofResult.bytes.length / 1024));
-        proofUrl = `Uploaded (${proofFileName}, ${sizeKb} KB — verify with participant)`;
+        proofUrl = BLOB_PREFIX + proofFileName;
+      } catch {
+        console.error("netlify blobs proof upload unavailable");
+        return response(503, {
+          success: false,
+          error: "We could not save your payment proof. Retry with the same receipt. No new payment is needed.",
+        }, origin);
       }
     }
 
@@ -492,15 +496,7 @@ export async function handler(event) {
       proofUrl,
       "Pending verification",
     ];
-    if (values.length !== EVENT_REGISTRATION_HEADERS.length) throw new Error("Registration row does not match the worksheet schema.");
-
-    await sheets.spreadsheets.values.append({
-      spreadsheetId,
-      range: `'${sheetTitle}'!A:O`,
-      valueInputOption: "RAW",
-      insertDataOption: "INSERT_ROWS",
-      requestBody: { values: [values] },
-    });
+    await appendRegistration(sheets, spreadsheetId, worksheet.sheetId, values);
     return response(200, {
       success: true,
       registrationId: recordId,
@@ -513,7 +509,7 @@ export async function handler(event) {
     if (uploadedBlobKey) {
       try {
         connectLambda(event);
-        const store = getStore("nexus-payment-proofs");
+        const store = getStore(PROOF_STORE);
         await store.delete(uploadedBlobKey);
       } catch {
         console.error("event registration blob cleanup failed", { proofUploaded: true });

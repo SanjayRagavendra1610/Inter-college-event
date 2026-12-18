@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Payment proof | RD Nexus 2027</title>
+  <style>
+    body { margin: 12vh auto; padding: 1.5rem; max-width: 32rem; font: 1rem/1.6 system-ui, sans-serif; color: #1e2c3e; }
+    h1 { font-size: 1.4rem; color: #163a61; }
+  </style>
+</head>
+<body>
+  <h1>RD Nexus 2027 payment proof</h1>
+  <p id="status">Open the proof link from the registration sheet in a browser with JavaScript enabled.</p>
+  <form method="post" action="/.netlify/functions/payment-proof" autocomplete="off">
+    <input type="hidden" name="token">
+  </form>
+  <script>
+    // The capability stays out of request URLs, referrers and access logs.
+    const token = location.hash.slice(1);
+    if (/^[A-Za-z0-9_-]{43}$/.test(token)) {
+      history.replaceState(null, "", location.pathname);
+      document.getElementById("status").textContent = "Opening payment proof…";
+      const form = document.forms[0];
+      form.elements.token.value = token;
+      form.submit();
+    }
+  </script>
+</body>
+</html>

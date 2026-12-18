@@ -1,6 +1,6 @@
 # Nexus Event Programme — Netlify + Google Sheets
 
-The RD Nexus 2027 registration form is in `public/event-registration.html` and is available at `/` and `/apply`. Netlify Functions validate submissions, upload payment proof to a private Google Shared Drive folder, and write the registration plus proof link to the `Nexus Event Registrations` worksheet in the configured spreadsheet. The existing School Students worksheet is left intact.
+The RD Nexus 2027 registration form is in `public/event-registration.html` and is available at `/` and `/apply`. Netlify Functions validate submissions, store payment proofs in Netlify Blobs or a configured Shared Drive, and write registrations to the `Nexus Event Registrations` worksheet. The existing School Students worksheet is left intact.
 
 The separate Future Professionals Scholarship application form is available at `/scholarship` and `/scholarship/apply`. It records the fields and declaration from the trust's application form in a separate private spreadsheet configured via `GOOGLE_SCHOLARSHIP_SHEET_ID` (inside its `Scholarship Applications` worksheet). The worksheet and its headers are created automatically on the first valid application; scholarship entries are not mixed with Nexus Event Registrations.
 
@@ -10,7 +10,11 @@ Default spreadsheets:
 
 ## Event registration flow
 
-Participants select up to two events, including at most one individual event. Team event leaders enter their roster. The poster lists a ₹200 fee per participant; payment proofs are saved privately to Google Drive and require organizer verification.
+Participants select up to two events, including at most one individual event. Team event leaders enter their roster. The poster lists a ₹200 fee per participant. Organizers verify payment using the proof link in column N.
+
+Columns J and K show readable event and team details. Hidden columns P through S retain the event and team data for participation checks, the proof reference and the access hash. Sort whole rows together, including the hidden columns. The backend upgrades the original 15-column layout when it first opens the worksheet.
+
+Each Netlify proof link grants access to one file. Anyone with the full link can view it. Keep the Sheet and links private. To revoke one link, clear the access hash in column S for that row. The viewer sends the random token from the link fragment in a POST body. Shared Drive links use existing Drive permissions. An upload failure stops submission so the participant can retry with the same receipt.
 
 The form captures each participant's full name, year/class, department, WhatsApp number, email, college, and district.
 
