@@ -1,7 +1,7 @@
 import { google } from "googleapis";
 import { connectLambda, getStore } from "@netlify/blobs";
 import { checkRateLimit } from "./_shared/admin-auth.mjs";
-import { EVENT_REGISTRATION_SHEET_TITLE } from "./_shared/event-registration-schema.mjs";
+import { registrationTabs, quoteTab } from "./_shared/event-tabs.mjs";
 import { PROOF_STORE, PROOF_TOKEN, proofDigest, proofKey } from "./_shared/event-proof.mjs";
 
 const headers = {
@@ -31,13 +31,13 @@ export async function handler(event) {
       scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
     });
     const sheets = google.sheets({ version: "v4", auth });
-    const { data } = await sheets.spreadsheets.values.get({
-      spreadsheetId: process.env.GOOGLE_EVENT_SHEET_ID || process.env.GOOGLE_SHEET_ID,
-      range: "'" + EVENT_REGISTRATION_SHEET_TITLE + "'!R2:S",
-    });
-    // Only a reference already paired with this capability in the Sheet can be read.
-    const digest = proofDigest(token);
-    const match = data.values?.find(row => row[1] === digest);
+    const spreadsheetId = process.env.GOOGLE_EVENT_SHEET_ID || process.env.GOOGLE_SHEET_ID;
+    const meta = await sheets.spreadsheets.get({spreadsheetId,fields:"sheets.properties(sheetId,title)"});
+    const tabs=registrationTabs(meta.data.sheets.map(s=>s.properties));
+    if(!tabs.length)return missing;
+    const {data}=await sheets.spreadsheets.values.batchGet({spreadsheetId,ranges:tabs.map(s=>quoteTab(s.title)+"!R2:S")});
+    const digest=proofDigest(token);
+    const match=(data.valueRanges||[]).flatMap(r=>r.values||[]).find(row=>row[1]===digest);
     const key = proofKey(match?.[0]);
     if (!key) return missing;
     connectLambda(event);

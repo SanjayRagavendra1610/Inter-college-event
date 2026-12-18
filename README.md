@@ -12,7 +12,7 @@ Default spreadsheets:
 
 Participants select up to two events, including at most one individual event. Team event leaders enter their roster. The poster lists a ₹200 fee per participant. Organizers verify payment using the proof link in column N.
 
-Columns J and K show readable event and team details. Hidden columns P through S retain the event and team data for participation checks, the proof reference and the access hash. Sort whole rows together, including the hidden columns. The backend upgrades the original 15-column layout when it first opens the worksheet.
+Each event has its own worksheet. New registrations are saved only in the selected event's tab. Participation limits and proof lookup check all event tabs and the legacy worksheet. Columns J and K show readable event and team details. Hidden columns P through S retain event and team data, the proof reference and access hash. Columns T and U contain the required Payment Date and UPI Transaction ID / UTR Number. Earlier registrations can have blank payment details. Sort whole rows together, including hidden columns.
 
 Each Netlify proof link grants access to one file. Anyone with the full link can view it. Keep the Sheet and links private. To revoke one link, clear the access hash in column S for that row. The viewer sends the random token from the link fragment in a POST body. Shared Drive links use existing Drive permissions. An upload failure stops submission so the participant can retry with the same receipt.
 

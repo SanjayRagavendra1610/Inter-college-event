@@ -1445,9 +1445,17 @@
               </div>
             </div>
             <div class="field">
+              <label for="paymentDate">Payment Date <span class="required-mark">*</span></label>
+              <input id="paymentDate" name="paymentDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="paymentUtr">UPI Transaction ID / UTR Number <span class="required-mark">*</span></label>
+              <input id="paymentUtr" name="paymentUtr" type="text" minlength="3" maxlength="100" required placeholder="Enter the reference number on your receipt">
+            </div>
+            <div class="field">
               <label class="upload-box" for="paymentProof">
                 <span class="upload-copy">
-                  <strong>Upload payment proof <span class="required-mark">*</span></strong>
+                  <strong>Payment Screenshot <span class="required-mark">*</span></strong>
                   <span class="field-hint">JPG, PNG, or PDF · max 3 MB</span>
                 </span>
                 <span class="upload-control">
@@ -2158,6 +2166,7 @@
     document.getElementById('registerSecondEventButton').addEventListener('click', () => resetFormForNextRegistration(true));
     document.getElementById('startNewRegistrationButton').addEventListener('click', () => resetFormForNextRegistration(false));
 
+    document.getElementById('paymentDate').max = new Date(Date.now() + 330 * 60000).toISOString().slice(0,10);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (currentStep < 4) {
@@ -2207,6 +2216,8 @@
           selectedEvents: selectedEvents().map(({ id, language }) => ({ id, ...(language ? { language } : {}) })),
           teamRosters: collectTeamRosters(),
           paymentProof,
+          paymentDate: document.getElementById("paymentDate").value,
+          paymentUtr: document.getElementById("paymentUtr").value.trim(),
           declaration: document.getElementById('declaration').checked,
         };
         const response = await fetch('/.netlify/functions/submit-event-registration', {

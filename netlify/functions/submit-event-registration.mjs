@@ -2,6 +2,7 @@ import { Readable } from "node:stream";
 import { google } from "googleapis";
 import { connectLambda, getStore } from "@netlify/blobs";
 import { ensureEventRegistrationSheet, appendRegistration } from "./_shared/event-registration-schema.mjs";
+import { EVENT_TABS, readRegistrationRows } from "./_shared/event-tabs.mjs";
 import { BLOB_PREFIX, PROOF_STORE } from "./_shared/event-proof.mjs";
 import {
   checkRateLimit,
@@ -139,15 +140,12 @@ function parseStoredJson(value, fallback) {
   }
 }
 
-async function getExistingParticipationCounts(sheets, spreadsheetId, sheetTitle) {
-  const result = await sheets.spreadsheets.values.get({
-    spreadsheetId,
-    range: `'${sheetTitle}'!C2:Q`,
-  });
+function getExistingParticipationCounts(registrations) {
   const byAttendee = new Map();
   const byPhone = new Map();
   const byEmail = new Map();
-  for (const row of result.data.values || []) {
+  for (const entry of registrations) {
+    const row = entry.slice(2);
     const profile = {
       fullName: normalizeText(row[0]),
       yearClass: normalizeText(row[1]),
@@ -349,6 +347,16 @@ export async function handler(event) {
     return response(400, { success: false, error: "Complete each selected team event's roster." }, origin);
   }
 
+  const paymentDate = typeof payload.paymentDate === "string" ? payload.paymentDate.trim() : "";
+  const paymentUtr = typeof payload.paymentUtr === "string" ? payload.paymentUtr.trim() : "";
+  const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0,10);
+  const parsedDate = new Date(paymentDate + "T00:00:00Z");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(paymentDate) || !Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10)!==paymentDate || paymentDate>today) {
+    return response(400,{success:false,error:"Enter a valid payment date, today or earlier."},origin);
+  }
+  if (!/^[A-Za-z0-9][A-Za-z0-9 /_-]{2,99}$/.test(paymentUtr)) {
+    return response(400,{success:false,error:"Enter the UPI Transaction ID / UTR Number shown on your receipt."},origin);
+  }
   const proofResult = validateProof(payload.paymentProof);
   if (!proofResult.ok) return response(400, { success: false, error: proofResult.error }, origin);
   if (payload.declaration !== true) {
@@ -373,19 +381,15 @@ export async function handler(event) {
       fields: "sheets.properties(sheetId,title,gridProperties)",
     });
     const worksheetProperties = (spreadsheet.data.sheets || []).map((sheet) => sheet.properties).filter(Boolean);
-    const worksheet = await ensureEventRegistrationSheet(sheets, spreadsheetId, worksheetProperties);
+    const worksheet = await ensureEventRegistrationSheet(sheets, spreadsheetId, worksheetProperties, process.env.URL, EVENT_TABS.get(selectedEvents[0].id));
     const sheetTitle = worksheet.title.replace(/'/g, "''");
 
-    const existingIds = await sheets.spreadsheets.values.get({
-      spreadsheetId,
-      range: `'${sheetTitle}'!B2:B`,
-    });
+    const registrations = await readRegistrationRows(sheets, spreadsheetId, [...worksheetProperties.filter(s=>s.sheetId!==worksheet.sheetId),worksheet]);
     const recordId = String(payload.id);
-    if ((existingIds.data.values || []).some((row) => String(row[0] || "") === recordId)) {
-      return response(200, { success: true, duplicate: true, registrationId: recordId }, origin);
+    if (registrations.some(row => row[1] === recordId)) {
+      return response(200, {success:true,duplicate:true,registrationId:recordId},origin);
     }
-
-    const existing = await getExistingParticipationCounts(sheets, spreadsheetId, sheetTitle);
+    const existing = getExistingParticipationCounts(registrations);
     const chosenEvent = selectedEvents[0];
     const chosenIsIndividual = INDIVIDUAL_EVENTS.has(chosenEvent.id);
     const leaderPhoneKey = normalizePhone(leader.whatsApp);
@@ -496,7 +500,7 @@ export async function handler(event) {
       proofUrl,
       "Pending verification",
     ];
-    await appendRegistration(sheets, spreadsheetId, worksheet.sheetId, values);
+    await appendRegistration(sheets, spreadsheetId, worksheet.sheetId, values, {paymentDate,paymentUtr});
     return response(200, {
       success: true,
       registrationId: recordId,
