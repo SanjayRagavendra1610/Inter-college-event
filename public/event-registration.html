@@ -1724,6 +1724,7 @@
       });
     }
 
+    const eventTimes = {'business-parade':'10:30–11:30 AM','paper-presentation':'10:30–11:30 AM','essay-writing':'10:30–11:30 AM','face-painting':'10:30–11:30 AM','art-from-waste':'10:30–11:30 AM','adzap':'11:30 AM–12:30 PM','business-quiz':'11:30 AM–12:30 PM (preliminary), 12:30–1:30 PM (final)','startup-idea':'11:30 AM–12:30 PM','logo-designing':'11:30 AM–12:30 PM','mehendi':'11:30 AM–12:30 PM','mime':'12:30–1:30 PM','business-case-studies':'12:30–1:30 PM','pencil-sketching':'12:30–1:30 PM','speech':'12:30–1:30 PM','short-film':'1:30–2:30 PM','ceo-challenge':'1:30–2:30 PM','cooking-without-fire':'1:30–2:30 PM','poster-designing':'1:30–2:30 PM'};
     function renderEventChoices() {
       eventCategoryTabs.innerHTML = eventCategories.map((category, index) => `
         <button
@@ -1758,7 +1759,7 @@
               <div class="event-choice">
                 <label class="event-choice-main" for="event-${event.id}">
                   <input id="event-${event.id}" class="event-radio" type="radio" name="selectedEvent" value="${event.id}" aria-describedby="event-meta-${event.id}">
-                  <span><span class="event-choice-title">${escapeHtml(event.title)}</span><span id="event-meta-${event.id}" class="event-choice-meta">${escapeHtml(event.participantRule || 'Individual')}</span></span>
+                  <span><span class="event-choice-title">${escapeHtml(event.title)}</span><span class="event-choice-meta">${escapeHtml(eventTimes[event.id])}</span><span id="event-meta-${event.id}" class="event-choice-meta">${escapeHtml(event.participantRule || 'Individual')}</span></span>
                 </label>
                 ${event.languages ? `<div id="language-box-${event.id}" class="event-language" hidden><label for="language-${event.id}">Language <span class="required-mark">*</span></label><select id="language-${event.id}" class="language-choice" name="language-${event.id}" disabled><option value="">Select Tamil or English</option>${event.languages.map((language) => `<option value="${language}">${language}</option>`).join('')}</select></div>` : ''}
               </div>
