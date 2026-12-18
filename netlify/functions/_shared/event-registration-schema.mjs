@@ -52,7 +52,7 @@ export async function ensureEventRegistrationSheet(sheets, spreadsheetId, worksh
       },
     });
     worksheet = created.data.replies?.[0]?.addSheet?.properties;
-    if (!worksheet?.sheetId) {
+    if (worksheet?.sheetId == null) {
       const refreshed = await sheets.spreadsheets.get({
         spreadsheetId,
         fields: "sheets.properties(sheetId,title,gridProperties)",
@@ -61,7 +61,8 @@ export async function ensureEventRegistrationSheet(sheets, spreadsheetId, worksh
         .find((sheet) => sheet?.title === EVENT_REGISTRATION_SHEET_TITLE);
     }
   }
-  if (!worksheet?.sheetId) throw new Error("Could not create the Nexus Event Registrations worksheet.");
+  // Google Sheets can assign ID 0 to the first tab.
+  if (worksheet?.sheetId == null) throw new Error("Could not create the Nexus Event Registrations worksheet.");
 
   const sheetName = quoteSheetTitle(EVENT_REGISTRATION_SHEET_TITLE);
   const lastColumn = String.fromCharCode(64 + EVENT_REGISTRATION_HEADERS.length);
